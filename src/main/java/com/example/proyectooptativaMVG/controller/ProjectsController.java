@@ -77,11 +77,19 @@ public class ProjectsController {
 
 
     @GetMapping("/status/{statusId}")
-    public ResponseEntity<List<ProjectsDto>> getProjectsByStatus(@PathVariable Long statusId) {
+public ResponseEntity<List<ProjectsDto>> getProjectsByStatus(@PathVariable Long statusId) {
 
     List<ProjectsDto> projects = projectsService.getProjectsByStatus(statusId).stream().map(converter::convertToDto).toList();
 
-    return ResponseEntity.ok(projects);
+    return ResponseEntity.status(HttpStatus.OK).body(projects);
+}
+
+@PostMapping("/{projectId}/developers/{devId}")
+public ResponseEntity<ProjectsDto> assignDeveloperToProject(@PathVariable Long projectId,@PathVariable Long devId) {
+
+    Projects savedProject = projectsService.assignDeveloperToProject(projectId, devId);
+
+    return ResponseEntity.status(HttpStatus.CREATED).body(converter.convertToDto(savedProject));
 }
 
 

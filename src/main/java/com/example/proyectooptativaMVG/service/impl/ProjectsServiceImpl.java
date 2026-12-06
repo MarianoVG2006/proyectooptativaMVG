@@ -157,4 +157,25 @@ public List<Projects> getProjectsByStatus(Long statusId) {
     return projects;
 }
 
+@Override
+@Transactional
+public Projects assignDeveloperToProject(Long projectId, Long devId) {
+
+    Projects project = projectsRepository.findById(projectId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Projecto no encontrado con esta id: " + projectId));
+
+    Developers developer = developersRepository.findById(devId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Developer no encontrado con esta id: " + devId));
+
+    if (project.getDevelopers() == null) {
+        project.setDevelopers(new ArrayList<>());
+    }
+
+    boolean alreadyAssigned = project.getDevelopers().stream().anyMatch(existing -> existing.getDevId().equals(devId));
+
+    if (!alreadyAssigned) {
+        project.getDevelopers().add(developer);
+    }
+
+    return projectsRepository.save(project);
+}
+
 }

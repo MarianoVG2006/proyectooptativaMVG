@@ -11,4 +11,5 @@ public class DevelopersDto {
     private String email;
     private String linkedinUrl;
     private String githubUrl;
+    private Long projectCount;
 }

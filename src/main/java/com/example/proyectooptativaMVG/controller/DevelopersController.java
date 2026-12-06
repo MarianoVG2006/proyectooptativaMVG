@@ -7,9 +7,11 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import com.example.proyectooptativaMVG.controller.dto.DevelopersDto;
 
 import com.example.proyectooptativaMVG.controller.converter.DevelopersConverter;
-import com.example.proyectooptativaMVG.controller.dto.DevelopersDto;
 import com.example.proyectooptativaMVG.persistence.model.Developers;
 import com.example.proyectooptativaMVG.service.DevelopersService;
 
@@ -46,6 +48,14 @@ public class DevelopersController {
 
     return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }   
+
+    @GetMapping("/ranking")
+    public ResponseEntity<List<DevelopersDto>> getDevelopersRanking() {
+
+    List<DevelopersDto> ranking = developersService.getDevelopersRanking();
+
+    return ResponseEntity.status(HttpStatus.OK).body(ranking);
+}
     
     
 

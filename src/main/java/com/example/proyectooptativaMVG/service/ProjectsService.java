@@ -17,5 +17,7 @@ public interface ProjectsService {
     Projects updateProject(Long projectId, Projects project);
 
     void deleteProject(Long projectId);
+
+    Projects assignDeveloperToProject(Long projectId, Long devId);
 }
 
