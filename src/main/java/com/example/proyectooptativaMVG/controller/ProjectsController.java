@@ -76,5 +76,15 @@ public class ProjectsController {
     }
 
 
+    @GetMapping("/status/{statusId}")
+    public ResponseEntity<List<ProjectsDto>> getProjectsByStatus(@PathVariable Long statusId) {
+
+    List<ProjectsDto> projects = projectsService.getProjectsByStatus(statusId).stream().map(converter::convertToDto).toList();
+
+    return ResponseEntity.ok(projects);
+}
+
+
+
 }
 

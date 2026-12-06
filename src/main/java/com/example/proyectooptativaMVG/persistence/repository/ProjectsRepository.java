@@ -16,4 +16,7 @@ public interface ProjectsRepository extends JpaRepository<Projects, Long> {
     @EntityGraph(attributePaths = {"developers", "status"})
     List<Projects> findByProjectNameContainingIgnoreCase(String projectName);
 
+    @EntityGraph(attributePaths = {"status", "technologies"})
+    List<Projects> findByStatus_StatusId(Long statusId);
+
 }

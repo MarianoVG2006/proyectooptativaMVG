@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.proyectooptativaMVG.persistence.model.Projects;
 import com.example.proyectooptativaMVG.persistence.model.Status;
@@ -133,4 +135,26 @@ public class ProjectsServiceImpl implements ProjectsService {
             project.setDevelopers(developers);
         }
     }
+
+
+@Override
+@Transactional(readOnly = true)
+public List<Projects> getProjectsByStatus(Long statusId) {
+
+    if (!statusRepository.existsById(statusId)) {
+        throw new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Status not found with id: " + statusId
+        );
+    }
+
+    List<Projects> projects =
+            projectsRepository.findByStatus_StatusId(statusId);
+
+    // Inicializamos los desarrolladores antes de cerrar la transacción.
+    projects.forEach(project -> project.getDevelopers().size());
+
+    return projects;
+}
+
 }
