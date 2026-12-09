@@ -17,35 +17,44 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
+// Controlador que recibe las peticiones de tecnologías.
 @RestController 
 @CrossOrigin 
 @AllArgsConstructor 
 @RequestMapping ("/api/v1/technologies")
 public class TechnologiesController {
-    
+
+    // Conversor entre entidades y DTO.
     TechnologiesConverter technologiesConverter;
 
+    // Servicio que contiene la lógica de tecnologías.
     TechnologiesService technologiesService;
 
+    // Endpoint para crear una tecnología.
     @PostMapping
     public ResponseEntity<TechnologiesDto> createTechnologies(@RequestBody TechnologiesDto technologiesDto) {
 
+        // Convierte los datos recibidos en una entidad.
         Technologies technologies = technologiesConverter.convertToEntity(technologiesDto);
 
+        // Guarda la tecnología en la base de datos.
         Technologies savedTechnologies = technologiesService.createTechnologies(technologies);
 
+        // Devuelve la tecnología creada con código 201.
         return ResponseEntity.status(HttpStatus.CREATED).body(technologiesConverter.convertToDto(savedTechnologies));
     }
 
+    // Endpoint para eliminar una tecnología por su ID.
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTechnologies(@PathVariable Long id) {
 
-    technologiesService.deleteTechnologies(id);
+        // Llama al servicio para eliminar la tecnología.
+        technologiesService.deleteTechnologies(id);
 
-    return ResponseEntity.noContent().build();
+        // Devuelve 204 indicando que se ha eliminado correctamente.
+        return ResponseEntity.noContent().build();
 
-}
-    
+    }
+
 }
 

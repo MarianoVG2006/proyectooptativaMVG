@@ -19,47 +19,54 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
+// Indica que esta clase controla las peticiones de desarrolladores.
 @RestController 
 @CrossOrigin 
 @AllArgsConstructor 
 @RequestMapping ("/api/v1/developers")
 public class DevelopersController {
 
+    // Conversor para transformar entidades y DTO.
     DevelopersConverter developersConverter;
 
+    // Servicio que contiene la lógica de los desarrolladores.
     DevelopersService developersService;
 
-   @PostMapping
+    // Endpoint para crear un desarrollador.
+    @PostMapping
     public ResponseEntity<DevelopersDto> createDevelopers(@RequestBody DevelopersDto developersDto) {
 
-    Developers developer = developersConverter.convertToEntity(developersDto);
+        // Convierte los datos recibidos en una entidad.
+        Developers developer = developersConverter.convertToEntity(developersDto);
 
-    Developers savedDeveloper = developersService.createDevelopers(developer);
+        // Guarda el desarrollador en la base de datos.
+        Developers savedDeveloper = developersService.createDevelopers(developer);
 
-    return ResponseEntity.status(HttpStatus.CREATED).body(developersConverter.convertToDto(savedDeveloper));
+        // Devuelve el desarrollador creado con código 201.
+        return ResponseEntity.status(HttpStatus.CREATED).body(developersConverter.convertToDto(savedDeveloper));
 
     }
 
+    // Endpoint para eliminar un desarrollador por su ID.
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
 
-    developersService.deleteDevelopers(id);
+        developersService.deleteDevelopers(id);
 
-    return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        // Devuelve 204 cuando se elimina correctamente.
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }   
 
+    // Endpoint para obtener el ranking de desarrolladores.
     @GetMapping("/ranking")
     public ResponseEntity<List<DevelopersDto>> getDevelopersRanking() {
 
-    List<DevelopersDto> ranking = developersService.getDevelopersRanking();
+        // Obtiene el ranking desde el servicio.
+        List<DevelopersDto> ranking = developersService.getDevelopersRanking();
 
-    return ResponseEntity.status(HttpStatus.OK).body(ranking);
-}
-    
-    
+        // Devuelve la lista ordenada con código 200.
+        return ResponseEntity.status(HttpStatus.OK).body(ranking);
+    }
 
-
-    
 }
 

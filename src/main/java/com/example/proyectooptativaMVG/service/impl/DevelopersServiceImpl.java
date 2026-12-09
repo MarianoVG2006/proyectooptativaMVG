@@ -12,51 +12,64 @@ import com.example.proyectooptativaMVG.service.DevelopersService;
 
 import lombok.AllArgsConstructor;
 
+// Indica que esta clase contiene la lógica de los desarrolladores.
 @Service 
 @AllArgsConstructor 
 public class DevelopersServiceImpl implements DevelopersService {
 
+    // Repositorios para gestionar desarrolladores y consultar proyectos.
     DevelopersRepository developersRepository;
     ProjectsRepository projectsRepository;
 
+    // Guarda un nuevo desarrollador en la base de datos.
     @Override
     public Developers createDevelopers(Developers developers) {
         return developersRepository.save(developers);
     }
 
+    // Elimina un desarrollador por su ID.
     @Override
     public void deleteDevelopers(Long devId) {
         developersRepository.deleteById(devId);
     }
-   @Override
+
+    // Obtiene el ranking de desarrolladores según sus proyectos.
+    @Override
     public List<DevelopersDto> getDevelopersRanking() {
 
-    List<Developers> developers = developersRepository.findAll();
+        // Obtiene todos los desarrolladores.
+        List<Developers> developers = developersRepository.findAll();
 
-    List<DevelopersDto> ranking = new ArrayList<>();
+        // Lista donde guardaremos los resultados del ranking.
+        List<DevelopersDto> ranking = new ArrayList<>();
 
-    for (Developers developer : developers) {
+        // Recorre todos los desarrolladores.
+        for (Developers developer : developers) {
 
-        DevelopersDto dto = new DevelopersDto();
+            // Crea un DTO para mostrar los datos del desarrollador.
+            DevelopersDto dto = new DevelopersDto();
 
-        dto.setDevId(developer.getDevId());
-        dto.setDevName(developer.getDevName());
-        dto.setDevSurname(developer.getDevSurname());
-        dto.setEmail(developer.getEmail());
-        dto.setLinkedinUrl(developer.getLinkedinUrl());
-        dto.setGithubUrl(developer.getGithubUrl());
+            // Copia los datos del desarrollador al DTO.
+            dto.setDevId(developer.getDevId());
+            dto.setDevName(developer.getDevName());
+            dto.setDevSurname(developer.getDevSurname());
+            dto.setEmail(developer.getEmail());
+            dto.setLinkedinUrl(developer.getLinkedinUrl());
+            dto.setGithubUrl(developer.getGithubUrl());
 
-        Long projectCount = projectsRepository.countByDevelopers_DevId(developer.getDevId());
+            // Cuenta cuántos proyectos tiene asignados.
+            Long projectCount = projectsRepository.countByDevelopers_DevId(developer.getDevId());
 
-        dto.setProjectCount(projectCount);
+            dto.setProjectCount(projectCount);
 
-        ranking.add(dto);
+            // Añade el desarrollador al ranking.
+            ranking.add(dto);
+        }
+
+        // Ordena el ranking de mayor a menor número de proyectos.
+        ranking.sort((d1, d2) -> d2.getProjectCount().compareTo(d1.getProjectCount()));
+
+        return ranking;
     }
 
-    ranking.sort((d1, d2) -> d2.getProjectCount().compareTo(d1.getProjectCount()));
-
-    return ranking;
-}
-    
-    
 }
